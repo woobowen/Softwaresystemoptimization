@@ -274,7 +274,8 @@ teacher-facing report.
 
 ## 6. File organization
 
-Each assignment must be self-contained under its own directory, for example:
+In the GitHub engineering repository, each assignment must be self-contained
+under its own directory, for example:
 
 ```text
 A1/
@@ -282,7 +283,9 @@ A2/
 P1/
 ```
 
-Do not scatter files from different assignments across the repository root.
+Do not scatter files from different assignments across the GitHub repository
+root. Shuishan uses one assignment branch with its report at the branch root,
+as specified in Section 15; do not copy that layout back into GitHub.
 
 Typical structure:
 
@@ -301,8 +304,8 @@ Do not create empty folder structures mechanically.
 
 Rules:
 
-- use the teacher-required formal report filename at the assignment root;
-  use `README.md` only when the teacher does not specify a filename;
+- use the teacher-required formal report format and filename at the
+  assignment root, following Section 9 for defaults;
 - put formal screenshots under `<task>/images/`;
 - preserve teacher-provided starter-code structure when moving files would
   unnecessarily alter or break it;
@@ -339,8 +342,10 @@ Do not keep multiple `old/new/final/final2` copies of formal files.
 
 Use Git history for versioning.
 
-Keep generated binaries, object files, caches, coverage intermediates, core
-dumps, and temporary files out of the formal source tree.
+Keep unnecessary generated binaries, object files, caches, coverage
+intermediates, core dumps, and temporary files out of the formal source tree.
+Executables explicitly required by the teacher, including specified ELF files,
+are formal deliverables and must be preserved with their required permissions.
 
 Teacher-provided PDF/DOCX/ZIP materials are inputs, not normal final artifacts,
 unless explicitly required for submission.
@@ -360,13 +365,15 @@ Before publication, perform a file-hygiene review:
 - no scattered screenshots/logs;
 - no unnecessary duplicates;
 - no obsolete copies;
-- no binaries/objects/caches/temp files;
+- no unrequested binaries, objects, caches, or temporary files;
 - no unrelated/future assignments;
 - no unnecessary teacher handout copies;
 - valid formal-report/image/source links.
 
-After reorganizing files, rebuild/rerun relevant checks to ensure that path
-changes did not break reproducibility.
+After reorganizing files, check the affected paths. For report-only moves or
+relative-link repairs, verify report content, images, and links; do not rerun
+experiments or replace verified results/screenshots. Rebuild or rerun only
+when source, build, or execution paths are affected and require those checks.
 
 ---
 
@@ -406,7 +413,7 @@ Teacher-facing material and internal engineering evidence must remain separate.
 
 Teacher-facing material should normally contain only:
 
-- formal Markdown report with the teacher-required filename;
+- formal report in the teacher-required format and filename;
 - required source code;
 - necessary scripts;
 - useful screenshots;
@@ -462,11 +469,14 @@ teacher question\
 
 ## 9. Formal report identity and structure
 
-Report filenames follow the teacher's explicit requirement; `README.md` is the
-default only if none is specified. An optional README may link to the report
-and explain reproduction without duplicating it.
+Follow the teacher's requirements for report format and filename. Markdown is
+the default format. When the teacher leaves the filename open, use `README.md`
+for Markdown and a filename with the appropriate extension for other formats.
+In GitHub, an optional README may link to the required report and explain
+reproduction without duplicating it. In Shuishan, follow Section 15 for the
+branch-root report and its README entry point.
 
-The formal Markdown report is a primary deliverable and must receive the
+The formal report is a primary deliverable and must receive the
 same level of care as the code.
 
 Use:
@@ -758,7 +768,7 @@ Do not add redundant screenshots merely to prove work was done.
 
 Screenshots must correspond to the final version.
 
-Preferred sequence:
+When new screenshots are needed, prefer this sequence:
 
 finish implementation\
 → perform final validation\
@@ -804,8 +814,10 @@ Before publication verify:
 - no unnecessary large files;
 - no broken relative links;
 - no unrelated/future assignments;
-- clean file organization;
-- local and remote commit SHAs match.
+- clean file organization.
+
+After publication, verify that the local and remote commit SHAs match and
+read back the published files from the remote.
 
 A task is not finally accepted merely because Codex reports `PASS`.
 
@@ -847,22 +859,23 @@ Student repository:
 SSO.James.2026Fall.DASE/10245102410
 ```
 
-Teacher submission must only be prepared AFTER the corresponding GitHub version
-has passed independent final review.
+Prepare a teacher submission only after the corresponding GitHub version has
+received `Engineering = PASS` from an independent ChatGPT review.
 
 Do not mirror the entire engineering repository into Shuishan.
 
 Create a clean Teacher Submission Package containing only what the teacher
 needs, normally:
 
-- teacher-required formal report (default `README.md`);
+- teacher-required formal report at the branch root (default `README.md`);
 - `images/`;
 - required source code;
 - required scripts;
 - complete native results when required by the assignment;
 - other explicitly required formal deliverables.
 
-Do not normally submit:
+Keep internal review materials and project instructions out of the teacher
+submission, including:
 
 - `evidence/`;
 - requirement matrices;
@@ -871,17 +884,48 @@ Do not normally submit:
 - failed-attempt logs;
 - full command/man dumps;
 - internal audit files;
-- `AGENTS.md`;
+- `AGENTS.md` and project settings;
 - prompts;
-- Codex/ChatGPT workflow files;
+- Codex/ChatGPT workflow files.
+
+Do not normally submit:
+
 - internal validation scripts not required by the teacher;
 - temporary tools;
 - downloaded handouts/archives;
-- binaries/object files/caches;
+- unrequested binaries, object files, and caches;
 - unrelated assignments.
 
-Never sacrifice required source files or assignment results merely to make the
-submission smaller.
+Never sacrifice required source files, specified executables (including ELF
+files), or assignment results merely to make the submission smaller.
+
+### Report placement and ZIP files
+
+The teacher requires the formal report to be directly available outside any
+code/material ZIP. The branch-root README convention below is the user's
+chosen implementation of that requirement:
+
+- In each submitted assignment branch, place the full Markdown report in root
+  `README.md` by default. A placeholder, summary, or link to a nested report is
+  not a substitute for the full report under this default layout.
+- If the teacher explicitly requires another filename or format, preserve that
+  report at the branch root and provide a clear link in root `README.md`.
+  Do not convert a required PDF or maintain competing report copies merely to
+  satisfy the default README convention.
+- Images, sources, scripts, and results may retain their useful task/starter
+  subdirectories. Resolve every report image and file link relative to its new
+  location. Required submission assets must remain available in that branch;
+  do not substitute links to the engineering repository for missing assets.
+- A teacher-facing code/material ZIP must not include the formal report,
+  including a redundant copy. Inspect archive contents when an archive is used.
+  A README that only documents source code may remain with the code.
+  Do not create a ZIP unless required or useful for the requested submission.
+- Internal review ZIPs may contain the complete report and evidence. They are
+  not teacher submission archives and must not be uploaded to teacher branches.
+
+Keep one authoritative report in each submission. Remove an old nested copy
+only after checking that it is redundant and that links to it have been
+updated. These submission-layout rules do not change the GitHub task layout.
 
 ---
 
@@ -889,22 +933,35 @@ submission smaller.
 
 The assignment target branch comes from the teacher's latest instruction.
 
-Before submission:
+For each submission:
 
 1. fetch the remote;
 2. inspect remote branches;
 3. verify the teacher-specified branch exists, or create it only when the
-   latest teacher instruction explicitly requires creating it;
+   latest teacher instruction or current task explicitly authorizes creation;
 4. inspect files/templates already present on that branch;
-5. preserve teacher-provided content unless explicitly told otherwise;
-6. prepare the clean Teacher Submission Package;
-7. verify formal-report/image/source links;
+5. preserve substantive teacher instructions and unrelated files; a root
+   README containing only an initialization placeholder may be replaced by the
+   report; if it contains useful teacher instructions, preserve those in an
+   appropriate tracked location with a clear link;
+6. prepare the clean Teacher Submission Package with the report at branch root;
+7. check the full report, relative image/file links, required file permissions,
+   and any ZIP contents against Section 15;
 8. scan for secrets and unwanted files;
 9. review staged changes;
 10. commit normally;
 11. push without force;
 12. verify local HEAD equals the remote assignment-branch SHA;
-13. verify the final remote file tree.
+13. read back the final remote file tree, root report, and referenced assets;
+    compare them with the intended submission, not just the commit SHA;
+14. when web access is available, inspect the branch homepage/report and image
+    rendering; return the branch homepage and root-report URLs for the user.
+
+Record remote Git content verification and webpage rendering separately.
+HTTP 200, a successful push, or matching SHAs alone do not prove that the report
+and images render correctly. If authentication or access blocks the webpage,
+state the unverified visual check and provide the links for manual inspection;
+do not describe SSH/API content checks as a completed webpage review.
 
 Do not:
 
@@ -948,8 +1005,7 @@ Never print or copy the SSH private key.
 
 Do not switch back to HTTPS merely because an old command used HTTPS.
 
-When needed, verify non-interactive access with a harmless read operation such
-as:
+When needed, verify non-interactive access from the Shuishan checkout:
 
 ```bash
 GIT_SSH_COMMAND='ssh -o BatchMode=yes' \
@@ -1034,7 +1090,10 @@ For Shuishan submission, also report:
 - target branch;
 - local submission SHA;
 - remote submission SHA;
-- final remote file-tree verification;
+- final remote file-tree and root-report verification;
+- branch homepage and root-report URLs;
+- image/file-link checks and any ZIP-content checks;
+- actual webpage-rendering check status and any access limitation;
 - whether excluded internal files are absent.
 
 Never hide failures.
@@ -1056,6 +1115,8 @@ unless explicitly authorized.
 ## 20. Latest instructions win
 
 The current prompt may modify these rules.
+
+Treat a task-specific authorization as limited to that task.
 
 When the current prompt contains a newer teacher clarification or confirmed
 workflow change, follow the latest explicit instruction.
